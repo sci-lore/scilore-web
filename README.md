@@ -4,10 +4,14 @@ A small web UI (no build step; styled with Bootstrap 5.3, vendored in `vendor/bo
 metadata, reading status, tags, source, typed links, Markdown note editor with `[[wikilinks]]` preview,
 agent proposals (accept), change journal with undo, BibTeX export.
 
-Plain HTML + CSS + one ES module — **no build step**. It is served by the core API:
+Plain HTML + CSS + one ES module — **no build step**. It is served by the core API
+([`scilore` on PyPI](https://pypi.org/project/scilore/)):
 
 ```bash
-scilore serve --web-dir /path/to/scilore-web      # → http://127.0.0.1:8765
+pip install scilore
+git clone https://github.com/sci-lore/scilore-web
+scilore init ~/SciLore                            # once: create a library
+scilore --library ~/SciLore serve --web-dir scilore-web   # → http://127.0.0.1:8765
 # or: export SCILORE_WEB_DIR=/path/to/scilore-web && scilore serve
 ```
 
