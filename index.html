@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SciLore</title>
+  <script>document.documentElement.dataset.bsTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";</script>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar topbar bg-body-tertiary border-bottom px-3 py-2 gap-3 flex-nowrap">
+    <a class="navbar-brand brand fw-bold me-0" href="#/inbox">Sci<span>Lore</span></a>
+    <form id="search-form" class="search flex-grow-1" role="search">
+      <input id="search" class="form-control form-control-sm" type="search" placeholder="Search papers, notes, ideas…  ( / )" autocomplete="off">
+    </form>
+    <form id="add-form" class="add d-flex gap-2">
+      <input id="add-ref" class="form-control form-control-sm" placeholder="arXiv / DOI / URL" required autocomplete="off">
+      <input id="add-source" class="form-control form-control-sm" placeholder="from where? (optional)" autocomplete="off">
+      <select id="add-project" class="form-select form-select-sm"><option value="">→ Inbox</option></select>
+      <button type="submit" class="btn btn-primary btn-sm text-nowrap">Add paper</button>
+    </form>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar bg-body-tertiary border-end" id="sidebar"></nav>
+    <main class="list border-end" id="list" aria-live="polite"></main>
+    <aside class="detail" id="detail"><div class="empty text-body-secondary">Select an item</div></aside>
+  </div>
+
+  <dialog id="new-dialog" class="card shadow p-0">
+    <form method="dialog" id="new-form" class="card-body vstack gap-3">
+      <h5 class="card-title mb-0">New entity</h5>
+      <div class="row g-2">
+        <div class="col-sm-4"><label class="form-label small text-body-secondary mb-1" for="new-type">Type</label>
+          <select id="new-type" class="form-select form-select-sm"></select></div>
+        <div class="col-sm-8"><label class="form-label small text-body-secondary mb-1" for="new-title">Title</label>
+          <input id="new-title" class="form-control form-control-sm" required></div>
+      </div>
+      <div id="new-fields"></div>
+      <div class="d-flex justify-content-end gap-2">
+        <button value="cancel" class="btn btn-outline-secondary btn-sm" formnovalidate>Cancel</button>
+        <button value="ok" class="btn btn-primary btn-sm">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast align-items-center text-bg-dark border-0" role="status"><div class="toast-body"></div></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
